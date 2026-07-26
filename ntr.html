@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>దేవాలయాల చరిత్ర అన్వేషణ</title>
+    <style>
+        :root {
+            --primary: #d4af37;
+            --primary-dark: #aa840a;
+            --bg-gradient: linear-gradient(135deg, #141e30, #243b55);
+            --card-bg: rgba(255, 255, 255, 0.07);
+            --text-light: #f5f5f5;
+            --text-muted: #b0c4de;
+        }
+
+        body { 
+            font-family: 'Gautami', 'Nirmala UI', 'Segoe UI', sans-serif; 
+            line-height: 1.8; 
+            max-width: 850px; 
+            margin: 0 auto; 
+            padding: 40px 20px; 
+            color: var(--text-light); 
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+        }
+
+        h1, .subtitle { text-align: center; }
+        h1 { color: var(--primary); margin-bottom: 10px; }
+        .subtitle { color: var(--text-muted); margin-bottom: 40px; }
+
+        select { 
+            width: 100%; padding: 15px 20px; font-size: 16px; border-radius: 12px; 
+            border: 2px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.1);
+            color: #fff; outline: none; cursor: pointer; transition: all 0.3s ease;
+        }
+        select option { background: #1c2d42; color: #fff; }
+
+        .content-box { 
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; 
+            background: var(--card-bg); display: none; overflow: hidden;
+        }
+
+        .image-wrapper { width: 100%; height: 420px; max-height: 50vh; overflow: hidden; border-bottom: 3px solid var(--primary); }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        .text-container { padding: 35px; }
+        h2 { color: var(--primary); margin-top: 0; }
+
+        .admin-toggle-btn {
+            background: none; border: 1px dashed var(--text-muted); color: var(--text-muted);
+            padding: 8px 16px; border-radius: 20px; cursor: pointer; display: block; margin: 60px auto 20px auto;
+        }
+
+        .admin-panel { background: rgba(0, 0, 0, 0.4); border: 1px solid #d4af3750; border-radius: 16px; padding: 25px; display: none; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: var(--text-muted); }
+        input[type="text"], input[type="file"], textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.05); color: #fff; box-sizing: border-box; }
+        textarea { height: 120px; }
+        .submit-btn { background: var(--primary); color: #141e30; border: none; padding: 12px 24px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; }
+        .delete-btn { background: #c0392b; color: #fff; border: none; padding: 12px 24px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>దేవాలయాల చరిత్ర అన్వేషణ</h1>
+    <p class="subtitle">జాబితా నుండి ఒక చారిత్రక దేవాలయాన్ని ఎంచుకోండి</p>
+
+    <!-- Dropdown Menu (Shared by User and Admin) -->
+    <div style="margin-bottom: 40px;">
+        <select id="templeSelector" onchange="showTempleHistory()">
+            <option value="">-- ఒక దేవాలయాన్ని ఎంచుకోండి --</option>
+            <option value="angkor">అంగ్కోర్ వాట్ (Angkor Wat)</option>
+            <option value="karnak">కర్నాక్ దేవాలయం (Karnak Temple)</option>
+        </select>
+    </div>
+
+    <!-- History Content View Area -->
+    <div id="templeHistoryContainer">
+        <!-- Static Temple 1 -->
+        <div id="angkor" class="content-box">
+            <div class="image-wrapper"><img src="C:\Users\BHAGAVAN BHASKAR\Desktop\BBB\aa.jpg" alt="Angkor Wat"></div>
+            <div class="text-container">
+                <h2>అంగ్కోర్ వాట్ (కంబోడియా)</h2>
+                <p>12వ శతాబ్దం ప్రారంభంలో రెండవ సూర్యవర్మన్ రాజు చేత నిర్మించబడిన అంగ్కోర్ వాట్, మొదట విష్ణుమూర్తికి అంకితం చేయబడిన హిందూ దేవాలయంగా నిర్మించబడింది.</p>
+            </div>
+        </div>
+
+        <!-- Static Temple 2 -->
+        <div id="karnak" class="content-box">
+            <div class="image-wrapper"><img src="https://unsplash.com" alt="Karnak Temple"></div>
+            <div class="text-container">
+                <h2>కర్నాక్ దేవాలయం (ఈజిప్ట్)</h2>
+                <p>మధ్య సామ్రాజ్యం కాలంలో మొదటి సేనుస్రెట్ రాజు పాలనలో దీని నిర్మాణం ప్రారంభమైంది.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Tools Section -->
+    <button class="admin-toggle-btn" onclick="toggleAdminPanel()">⚙️ అడ్మిన్ ఆప్షన్ ప్యానెల్ (Admin Panel)</button>
+<div id="adminPanel" class="admin-panel">
+        <h3>కొత్త దేవాలయం వివరాలను చేర్చండి</h3>
+        <div class="form-group">
+            <label>దేవాలయం పేరు (Temple Name)</label>
+            <input type="text" id="newTempleName" placeholder="e.g., కాణిపాకం ఆలయం">
+        </div>
+        <div class="form-group">
+            <label>దేవాలయం చిత్రం (Upload Image)</label>
+            <input type="file" id="newTempleImage" accept="image/*">
+        </div>
+        <div class="form-group">
+            <label>చారిత్రక సమాచారం (Temple Description)</label>
+            <textarea id="newTempleHistory" placeholder="దేవాలయం చరిత్ర వివరాలను ఇక్కడ రాయండి..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>దేవాలయం తొలగించండి (Delete Temple)</label>
+            <select id="deleteTempleSelector">
+                <option value="">-- ఒక దేవాలయాన్ని ఎంచుకోండి --</option>
+            </select>
+        </div>
+        <button class="submit-btn" onclick="addNewTemple()">వెబ్‌సైట్‌లో చేర్చు (Save Changes)</button>
+        <button class="delete-btn" onclick="deleteSelectedTemple()">తొలగించు (Delete Selected Temple)</button>
+    </div>
+
+    
+    <script>
+        // Run code as soon as the webpage loads up
+        document.addEventListener("DOMContentLoaded", loadStoredTemples);
+
+        function showTempleHistory() {
+            const sections = document.querySelectorAll('.content-box');
+            sections.forEach(section => section.style.display = 'none');
+            
+            const selectedValue = document.getElementById('templeSelector').value;
+            if (selectedValue) {
+                document.getElementById(selectedValue).style.display = 'block';
+            }
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // 1. Core Synchronization Function: Saves data to the browser storage
+        function addNewTemple() {
+            const nameInput = document.getElementById('newTempleName');
+            const historyInput = document.getElementById('newTempleHistory');
+            const imageInput = document.getElementById('newTempleImage');
+            
+            const name = nameInput.value.trim();
+            const history = historyInput.value.trim();
+
+            if (!name || !history) {
+                alert("Please fill in the text fields.");
+                return;
+            }
+
+            const uniqueId = 'temple-' + Date.now(); // Generate clean tracking id
+            const file = imageInput.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    saveToLocalStorage(uniqueId, name, e.target.result, history);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                const fallbackImg = "https://unsplash.com";
+                saveToLocalStorage(uniqueId, name, fallbackImg, history);
+            }
+
+            // Clear inputs
+            nameInput.value = ''; historyInput.value = ''; imageInput.value = '';
+        }
+
+        function deleteSelectedTemple() {
+            const deleteSelector = document.getElementById('deleteTempleSelector');
+            const selectedId = deleteSelector.value;
+
+            if (!selectedId) {
+                alert("Please select a temple to delete.");
+                return;
+            }
+
+            const selectedText = deleteSelector.options[deleteSelector.selectedIndex].textContent;
+            const confirmed = confirm(`"${selectedText}" ను తొలగించాలా?`);
+            if (!confirmed) return;
+
+            const templeCard = document.getElementById(selectedId);
+            if (templeCard) {
+                templeCard.remove();
+            }
+
+            const mainSelector = document.getElementById('templeSelector');
+            const matchingOption = Array.from(mainSelector.options).find(option => option.value === selectedId);
+            if (matchingOption) {
+                matchingOption.remove();
+            }
+
+            const customTemples = JSON.parse(localStorage.getItem('customTemples')) || [];
+            const updatedTemples = customTemples.filter(temple => temple.id !== selectedId);
+            localStorage.setItem('customTemples', JSON.stringify(updatedTemples));
+
+            const deletedIds = JSON.parse(localStorage.getItem('deletedTempleIds')) || [];
+            if (!deletedIds.includes(selectedId)) {
+                deletedIds.push(selectedId);
+                localStorage.setItem('deletedTempleIds', JSON.stringify(deletedIds));
+            }
+
+            populateDeleteSelector();
+            mainSelector.value = '';
+            showTempleHistory();
+            alert(`"${selectedText}" deleted successfully.`);
+        }
+
+        function saveToLocalStorage(id, title, img, desc) {
+            // Retrieve existing temple cluster list or create empty collection array
+            let temples = JSON.parse(localStorage.getItem('customTemples')) || [];
+            
+            // Push new data pack into array tracking list
+            temples.push({ id, title, img, desc });
+            
+            // Save array back into browser data engine
+            localStorage.setItem('customTemples', JSON.stringify(temples));
+
+            // Instantly render into UI view container
+            appendTempleToUI(id, title, img, desc);
+            populateDeleteSelector();
+            alert(`"${title}" saved! The changes are now updated across the page.`);
+        }
+
+        // 2. Core Load Function: Automatically runs for the User on reload
+        function loadStoredTemples() {
+            const deletedIds = JSON.parse(localStorage.getItem('deletedTempleIds')) || [];
+            const selector = document.getElementById('templeSelector');
+            const cards = document.querySelectorAll('#templeHistoryContainer .content-box');
+
+            cards.forEach(card => {
+                if (deletedIds.includes(card.id)) {
+                    card.remove();
+                }
+            });
+
+            Array.from(selector.options).forEach(option => {
+                if (deletedIds.includes(option.value) && option.value) {
+                    option.remove();
+                }
+            });
+
+            let temples = JSON.parse(localStorage.getItem('customTemples')) || [];
+            temples.forEach(temple => {
+                if (!deletedIds.includes(temple.id)) {
+                    appendTempleToUI(temple.id, temple.title, temple.img, temple.desc);
+                }
+            });
+
+            populateDeleteSelector();
+        }
+
+        function populateDeleteSelector() {
+            const deleteSelector = document.getElementById('deleteTempleSelector');
+            deleteSelector.innerHTML = '<option value="">-- ఒక దేవాలయాన్ని ఎంచుకోండి --</option>';
+
+            const templeCards = document.querySelectorAll('#templeHistoryContainer .content-box');
+            templeCards.forEach(card => {
+                const optionNode = document.createElement('option');
+                optionNode.value = card.id;
+                optionNode.textContent = card.querySelector('h2')?.textContent || card.id;
+                deleteSelector.appendChild(optionNode);
+            });
+        }
+
+        // 3. UI Generator Engine
+        function appendTempleToUI(id, title, imgSource, description) {
+            // Add option element string inside selection container 
+            const selector = document.getElementById('templeSelector');
+            const optionNode = document.createElement('option');
+            optionNode.value = id;
+            optionNode.textContent = title;
+            selector.appendChild(optionNode);
+
+            // Add presentation card display target layout profile
+            const dynamicContainer = document.getElementById('templeHistoryContainer');
+            const cardNode = document.createElement('div');
+            cardNode.id = id;
+            cardNode.className = 'content-box';
+            cardNode.innerHTML = `
+                <div class="image-wrapper"><img src="${imgSource}" alt="${title}"></div>
+                <div class="text-container"><h2>${title}</h2><p>${description}</p></div>
+            `;
+            dynamicContainer.appendChild(cardNode);
+        }
+    </script>
+</body>
+</html>
